@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pregnancytrackerapp/Constants/colors.dart';
 import 'package:pregnancytrackerapp/views/profile/profile_form.dart';
-
-// 💡 Le formulaire qu'on a créé
+import 'package:pregnancytrackerapp/views/profile/profile_view_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -13,15 +12,15 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.bgColor,
         leading: IconButton(
-          icon: Icon(Icons.menu),
+          icon: const Icon(Icons.menu),
           onPressed: () {
             // Handle menu open
           },
         ),
-        title: Text('16th Week'),
+        title: const Text('16th Week'),
         actions: [
           IconButton(
-            icon: Icon(Icons.more_vert),
+            icon: const Icon(Icons.more_vert),
             onPressed: () {
               // Handle more options
             },
@@ -29,7 +28,6 @@ class ProfileScreen extends StatelessWidget {
         ],
       ),
       body: SingleChildScrollView(
-        // 💡 pour pouvoir scroller jusqu'au bas
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,28 +48,28 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Card(
               color: Colors.white,
               child: Padding(
                 padding: const EdgeInsets.all(13.0),
                 child: Row(
                   children: [
-                    CircleAvatar(
-                      child: Image.asset('images/baby.png'),
+                    const CircleAvatar(
+                      child: Icon(Icons.child_care, size: 40),
                     ),
-                    Spacer(),
+                    const Spacer(),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
+                        const Row(
                           children: [
                             Text('Baby Weight', style: TextStyle(fontSize: 12)),
                             SizedBox(width: 60),
                             Text('Days Left', style: TextStyle(fontSize: 12)),
                           ],
                         ),
-                        Row(
+                        const Row(
                           children: [
                             Text('110 gr',
                                 style: TextStyle(
@@ -82,15 +80,15 @@ class ProfileScreen extends StatelessWidget {
                                     fontSize: 16, fontWeight: FontWeight.bold)),
                           ],
                         ),
-                        SizedBox(height: 5),
-                        Row(
+                        const SizedBox(height: 5),
+                        const Row(
                           children: [
                             Text('Baby Height', style: TextStyle(fontSize: 12)),
                             SizedBox(width: 60),
                             Text('Week Left', style: TextStyle(fontSize: 12)),
                           ],
                         ),
-                        Row(
+                        const Row(
                           children: [
                             Text('50 cm',
                                 style: TextStyle(
@@ -101,16 +99,32 @@ class ProfileScreen extends StatelessWidget {
                                     fontSize: 16, fontWeight: FontWeight.bold)),
                           ],
                         ),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ProfileViewScreen(),
+                              ),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFE91E63),
+                            foregroundColor: Colors.white,
+                          ),
+                          child: const Text('Voir mon profil complet'),
+                        ),
                       ],
                     )
                   ],
                 ),
               ),
             ),
-            SizedBox(height: 20),
-            Text('Saved Videos',
+            const SizedBox(height: 20),
+            const Text('Saved Videos',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             SizedBox(
               height: 150,
               child: ListView(
@@ -121,10 +135,10 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 20),
-            Text('Saved Articles',
+            const SizedBox(height: 20),
+            const Text('Saved Articles',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             SizedBox(
               height: 150,
               child: ListView(
@@ -135,13 +149,13 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 30),
-            Divider(),
-            SizedBox(height: 10),
-            Text('Informations de profil',
+            const SizedBox(height: 30),
+            const Divider(),
+            const SizedBox(height: 10),
+            const Text('Informations de profil',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(height: 10),
-            ProfileForm(), // 💡 Le formulaire de gestion de profil ici
+            const SizedBox(height: 10),
+            const ProfileForm(), // Le formulaire de gestion de profil ici
           ],
         ),
       ),
@@ -150,7 +164,7 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildDayButton(String day, {bool isSelected = false}) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 4),
+      margin: const EdgeInsets.symmetric(horizontal: 4),
       child: CircleAvatar(
         backgroundColor: isSelected ? Colors.pinkAccent : Colors.teal,
         radius: 18,
@@ -167,7 +181,7 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildVideoCard(String imagePath) {
     return Container(
-      margin: EdgeInsets.only(right: 10),
+      margin: const EdgeInsets.only(right: 10),
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -181,7 +195,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: Icon(
+            icon: const Icon(
               Icons.play_circle_fill,
               size: 40,
               color: Colors.white,
@@ -197,7 +211,7 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildArticleCard(String imagePath) {
     return Container(
-      margin: EdgeInsets.only(right: 10),
+      margin: const EdgeInsets.only(right: 10),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: Image.asset(
